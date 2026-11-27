@@ -1,11 +1,25 @@
 "use client"
 
+import { useEffect } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ExternalLink, Github, ShieldCheck, Search, Scale, UserCheck } from "lucide-react"
+
+const API_HEALTH_URL = "https://smart-bank-customer-support-agent.onrender.com/health"
+const CHAT_URL = "https://smart-bank-support-ui.onrender.com"
+
+// The demo API runs on a free tier that sleeps when idle. Pinging it as soon as this section is on screen
+// gives it a head start, so it is usually awake by the time a visitor opens the chat app.
+function wakeDemo() {
+  try {
+    void fetch(API_HEALTH_URL, { mode: "no-cors", cache: "no-store" }).catch(() => {})
+  } catch {
+    // best effort only
+  }
+}
 
 const metrics = [
   { value: "89%", label: "Golden-set pass rate", note: "93 of 105 scored rows, live model, 0 errors" },
@@ -43,9 +57,14 @@ const decisions = [
 
 export default function AiAgent() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 })
+  const [wakeRef, wakeInView] = useInView({ triggerOnce: true, rootMargin: "400px 0px" })
+
+  useEffect(() => {
+    if (wakeInView) wakeDemo()
+  }, [wakeInView])
 
   return (
-    <section id="ai-agent" className="py-24 bg-muted/30 relative">
+    <section id="ai-agent" ref={wakeRef} className="py-24 bg-muted/30 relative">
       <div className="container px-4 md:px-6">
         <div className="text-center mb-14 space-y-4">
           <Badge variant="secondary" className="px-3 py-1 text-sm bg-primary/10 text-primary">
@@ -58,7 +77,7 @@ export default function AiAgent() {
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button className="gap-2" asChild>
-              <a href="https://smart-bank-support-ui.onrender.com" target="_blank" rel="noopener noreferrer">
+              <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" onMouseEnter={wakeDemo} onFocus={wakeDemo}>
                 <ExternalLink className="h-4 w-4" />
                 Try the live chat app
               </a>
@@ -75,8 +94,8 @@ export default function AiAgent() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground max-w-2xl mx-auto">
-            The demo needs a sign-in code, which I share on request. It runs on free-tier hosting, so the first request
-            after a quiet spell can take a minute or more.
+            Demo access code: <strong className="text-foreground">Test123</strong> (synthetic data only). It runs on
+            free-tier hosting, so if it has been idle the first load can take up to a minute.
           </p>
         </div>
 

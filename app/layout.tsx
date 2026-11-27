@@ -3,7 +3,7 @@ import './globals.css'
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://shreepad-avhad.vercel.app'),
+  metadataBase: new URL('https://shreepadavhad.vercel.app'),
   title: 'Shreepad Avhad | Senior Gen AI Engineer',
   description:
     'Portfolio of Shreepad Avhad, Senior Gen AI Engineer: agentic AI, RAG and LLMOps with LangGraph, Python and FastAPI, backed by 12+ years of enterprise engineering. Based in Mumbai, India.',

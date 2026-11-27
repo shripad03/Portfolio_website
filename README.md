@@ -1,6 +1,6 @@
 # Shreepad Avhad: Portfolio
 
-Personal portfolio of a Senior Gen AI Engineer: https://shreepad-avhad.vercel.app/
+Personal portfolio of a Senior Gen AI Engineer: https://shreepadavhad.vercel.app/
 
 It features the Smart Bank Customer Support Agent (a deployed LangGraph multi-agent system), skills, projects and a work timeline.
 

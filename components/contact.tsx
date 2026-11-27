@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
-import { Mail, MapPin, Phone, Send } from "lucide-react"
+import { Mail, MapPin, Send } from "lucide-react"
 import { sendEmail } from "@/app/actions"
 
 export default function Contact() {
@@ -104,16 +104,6 @@ export default function Contact() {
                 <div>
                   <h4 className="font-medium">Email</h4>
                   <p className="text-muted-foreground">shripad.avhad@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="bg-primary/10 p-3 rounded-full">
-                  <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-medium">Phone</h4>
-                  <p className="text-muted-foreground">+91 99222 98725</p>
                 </div>
               </div>
 

@@ -4,32 +4,44 @@ import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Cpu, Globe, Layers, Rocket, Sparkles, Zap } from "lucide-react"
+import { Cloud, Cpu, Server, ShieldCheck, Sparkles, Users } from "lucide-react"
 
 const skillCategories = [
   {
-    title: "Full-Stack Development",
-    icon: Globe,
-    skills: ["Angular", "Next.js 15", "React 19", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    title: "Agentic AI",
+    icon: Sparkles,
+    skills: ["LangGraph", "LangChain", "AutoGen", "Tool & Function Calling", "Planning", "Checkpointed State", "Multi-Agent Workflows", "Human-in-the-Loop"],
+    color: "text-purple-500",
+  },
+  {
+    title: "LLM & RAG",
+    icon: Cpu,
+    skills: ["OpenAI & Claude APIs", "Multi-Provider LLMs", "RAG Pipelines", "Chunking & Ingestion", "Embeddings", "Vector Search (Pinecone, ChromaDB)", "Citations", "Hallucination Checks"],
     color: "text-cyan-500",
   },
   {
-    title: "Rapid MVP & Product",
-    icon: Rocket,
-    skills: ["0-1 Building", "Product Strategy", "Supabase", "Vercel", "Stripe Integration", "Analytics"],
-    color: "text-orange-500",
+    title: "Governance & Security",
+    icon: ShieldCheck,
+    skills: ["Permission-Aware Tools", "Audit Logging", "Customer-Data Isolation", "Output Validation", "Prompt-Injection Screening", "STRIDE Threat Modelling", "Decision Records", "Rate Limiting"],
+    color: "text-green-500",
   },
   {
-    title: "Frontend Architecture",
-    icon: Layers,
-    skills: ["System Design", "Micro-frontends", "Performance Optimization", "Accessibility (a11y)", "Design Systems", "State Management"],
+    title: "Backend & Integration",
+    icon: Server,
+    skills: ["Python", "FastAPI", "REST APIs", "OAuth2 / SSO", "Salesforce Marketing Cloud", "OneTrust Workflows", "SQL", "Node.js", "GraphQL"],
     color: "text-blue-500",
   },
   {
-    title: "AI Engineering & LLMs",
-    icon: Sparkles,
-    skills: ["OpenAI API", "RAG Systems", "LangChain", "Prompt Engineering", "Fine-tuning", "Python"],
-    color: "text-purple-500",
+    title: "Cloud, DevOps & Evaluation",
+    icon: Cloud,
+    skills: ["AWS", "Docker", "Render", "Vercel", "GitHub Actions", "GitLab CI", "Jenkins", "Labelled Eval Harnesses", "Regression Testing", "Smoke Testing"],
+    color: "text-orange-500",
+  },
+  {
+    title: "Leadership & Frontend",
+    icon: Users,
+    skills: ["Team Leadership (up to 12)", "Mentoring", "Agile Delivery", "Angular", "React", "TypeScript", "Claude Code", "GitHub Copilot", "Cursor"],
+    color: "text-pink-500",
   },
 ]
 
@@ -68,10 +80,10 @@ export default function Skills() {
             Expertise
           </Badge>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-            High-Impact Technical Skills
+            Technical Skills
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            I combine cutting-edge AI capabilities with robust engineering to build scalable, production-ready solutions.
+            Agentic AI and RAG systems built with the governance, evaluation and delivery discipline of 12+ years in regulated industries.
           </p>
         </div>
 
@@ -80,7 +92,7 @@ export default function Skills() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
           {skillCategories.map((category, index) => (
             <motion.div key={index} variants={itemVariants}>

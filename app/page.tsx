@@ -1,5 +1,6 @@
 import Hero from "@/components/header"
 import About from "@/components/about"
+import AiAgent from "@/components/ai-agent"
 import Skills from "@/components/skills"
 import Projects from "@/components/projects"
 import Experience from "@/components/experience"
@@ -11,6 +12,7 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <Hero />
       <About />
+      <AiAgent />
       <Skills />
       <Projects />
       <Experience />

@@ -67,7 +67,7 @@ export default function Projects() {
           </Badge>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Featured Work</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            A selection of projects demonstrating my expertise in AI engineering, full-stack development, and IoT solutions.
+            More of my work across AI applications, full-stack development and IoT. My flagship agentic AI project is featured above.
           </p>
         </div>
 
@@ -133,16 +133,18 @@ export default function Projects() {
                     </div>
                   </CardContent>
                   <CardFooter className="p-6 pt-0 flex gap-3">
-                    <Button variant="outline" size="sm" className="flex-1 gap-2" asChild>
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Github className="h-4 w-4" />
-                        Code
-                      </a>
-                    </Button>
+                    {project.github && project.github !== "#" && (
+                      <Button variant="outline" size="sm" className="flex-1 gap-2" asChild>
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Github className="h-4 w-4" />
+                          Code
+                        </a>
+                      </Button>
+                    )}
                     <Button size="sm" className="flex-1 gap-2" asChild>
                       <a
                         href={project.demo}

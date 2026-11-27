@@ -41,36 +41,37 @@ export default function About() {
             <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary">About Me</div>
 
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Crafting Scalable & Performant Web Experiences..
+              From Enterprise Engineering to Agentic AI
             </h2>
 
             <p className="text-muted-foreground">
-              I'm a Front-End Engineering Lead with over 10 years of experience building high-performance, scalable web applications. 
-              I specialize in Angular, JavaScript, TypeScript, and React, architecting modern, efficient, and accessible user interfaces.  
+              I'm a Senior Gen AI Engineer with 12+ years of software engineering experience across banking,
+              wealth-management and insurance, and 2 years of hands-on Python building agentic AI and RAG systems with
+              LangGraph, LangChain, FastAPI and vector search.
             </p>
 
             <p className="text-muted-foreground">
-              My approach blends technical excellence with a deep understanding of system design, ensuring that the applications I build are fast, intuitive, and seamless. Beyond coding, 
-              I thrive on mentoring engineers, optimizing front-end architectures, and driving engineering best practices.  
-              I’m always exploring new technologies, business opportunities, and innovative solutions to push the boundaries of web development.
+              I design for production: bounded tool use, human-in-the-loop escalation, guardrails, audit-ready records,
+              labelled evaluations and threat models. I have led engineering teams of up to 12 and explain trade-offs
+              clearly to technical and non-technical stakeholders. Based in Mumbai, open to remote and immediate joining.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-4">
               <div>
-                <div className="text-3xl font-bold text-primary">10+</div>
+                <div className="text-3xl font-bold text-primary">12+</div>
                 <div className="text-sm text-muted-foreground">Years of Experience</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-primary">10+</div>
-                <div className="text-sm text-muted-foreground">Projects Completed</div>
+                <div className="text-3xl font-bold text-primary">12</div>
+                <div className="text-sm text-muted-foreground">Engineers Led at Peak</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-primary">12+</div>
-                <div className="text-sm text-muted-foreground">Enterprise Clients Projects</div>
+                <div className="text-3xl font-bold text-primary">100K+</div>
+                <div className="text-sm text-muted-foreground">Daily Users Served (Financial Services)</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-primary">8+</div>
-                <div className="text-sm text-muted-foreground">Open Source Contributions</div>
+                <div className="text-3xl font-bold text-primary">89%</div>
+                <div className="text-sm text-muted-foreground">Live Eval Pass Rate, AI Support Agent</div>
               </div>
             </div>
 

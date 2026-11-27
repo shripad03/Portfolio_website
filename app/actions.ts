@@ -13,13 +13,21 @@ const transporter = nodemailer.createTransport({
 })
 
 export async function sendEmail(formData: FormData) {
-  const name = formData.get("name") as string
-  const email = formData.get("email") as string
-  const subject = formData.get("subject") as string
-  const message = formData.get("message") as string
+  const name = String(formData.get("name") ?? "").trim()
+  const email = String(formData.get("email") ?? "").trim()
+  const subject = String(formData.get("subject") ?? "").replace(/[\r\n]+/g, " ").trim()
+  const message = String(formData.get("message") ?? "").trim()
 
   if (!name || !email || !subject || !message) {
     return { error: "All fields are required" }
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { error: "Please enter a valid email address" }
+  }
+
+  if (name.length > 100 || email.length > 200 || subject.length > 150 || message.length > 5000) {
+    return { error: "One of the fields is too long" }
   }
 
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
@@ -30,7 +38,7 @@ export async function sendEmail(formData: FormData) {
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: process.env.EMAIL_USER, // Send to yourself
-    subject: `New Contact Form Submission: ${subject}`,
+    subject: `Portfolio contact: ${subject}`,
     text: `
       Name: ${name}
       Email: ${email}
@@ -45,7 +53,6 @@ export async function sendEmail(formData: FormData) {
     return { success: true, message: "Email sent successfully!" }
   } catch (error) {
     console.error("Error sending email:", error)
-    const errorMessage = error instanceof Error ? error.message : "Unknown error"
-    return { error: `Failed to send email: ${errorMessage}` }
+    return { error: "Failed to send your message. Please try again later or email me directly." }
   }
 }

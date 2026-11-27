@@ -8,40 +8,90 @@ import { useEffect, useRef, useState } from "react"
 const experiences = [
   {
     id: 1,
-    role: "Engineering Manager",
-    company: "Netcore Cloud",
-    location: "Mumbai, Maharashtra",
-    period: "2022 - Present",
+    role: "Senior Gen AI Engineer",
+    company: "Visvero (client: Iterforge)",
+    location: "Remote · Contract",
+    period: "Jul 2026 - Present",
     description: [
-      "Martech Product company that provides email marketing, SMS marketing, and marketing automation solutions.",
-      "Responsible for leading the frontend development team and overseeing the development of the company's flagship product."
+      "Designed and developed LLM-powered applications, including RAG pipelines and multi-step autonomous agents using LangChain and LangGraph.",
+      "Built and optimised retrieval architectures with vector databases such as ChromaDB to improve LLM response accuracy.",
+      "Served as the technical point of contact for clients, covering AI solution delivery and feasibility assessments.",
+      "Led the migration of legacy JavaScript and Vue.js header components to zoneless, latest Angular on a healthcare e-commerce product platform, and built a React shell application from scratch in parallel.",
+      "Managed Amplience CMS changes and maintenance across development, test and production; led a team of 7 engineers through unit testing and code reviews.",
     ],
-    technologies: ["Angular", "TypeScript", "RxJS", "ReactJS", "Scrum", "Agile", "JIRA", "Confluence", "GitHub", "Kubernetes", "AWS"],
+    technologies: ["LangGraph", "LangChain", "RAG", "ChromaDB", "Angular", "React", "Amplience CMS"],
   },
   {
     id: 2,
-    role: "Senior Frontend Developer",
-    company: "Xoriant Solutions",
-    location: "Pune, Maharashtra",
-    period: "2020 - 2022",
+    role: "Software Engineering Specialist",
+    company: "NiCE",
+    location: "Pune, India · Hybrid",
+    period: "May 2025 - Jul 2026",
     description: [
-      "Woked on inhouse product called 'XorPay' which is a cloud based product for managing customer interactions.",
-      "Responsible for developing the frontend of the product using Angular and RxJS.",
-      "Also worked on largest banking client HSBC and City Bank.",
+      "Led adoption of AI-powered coding tools (GitHub Copilot, Claude Code, ChatGPT plugins) for scaffolding, test generation and code review, raising team productivity by 20%.",
+      "Ran team sessions on reviewing and validating AI-generated code and on catching AI failure modes; mentored 6 engineers.",
+      "Delivered enterprise applications for financial-services clients serving 100K+ daily active users, with backend REST API integration and 95%+ uptime SLAs.",
+      "Set engineering standards with GitHub Actions CI/CD, unit and Playwright tests, 80%+ coverage gates and SonarQube thresholds, cutting production bugs by 45%.",
     ],
-    technologies: ["Angular", "TypeScript", "RxJS", "Agile", "JIRA", "AWS"]
+    technologies: ["GitHub Copilot", "Claude Code", "GitHub Actions", "Playwright", "SonarQube", "REST APIs"],
   },
   {
     id: 3,
+    role: "Senior Software Engineer (Engineering Manager)",
+    company: "Netcore Cloud",
+    location: "Mumbai, India · Hybrid",
+    period: "Nov 2022 - May 2025",
+    description: [
+      "Evaluated the AI coding-agent stack (Cursor, Claude Code, GitHub Copilot, Windsurf, Gemini CLI, Codex) in live workflows and built team criteria for correctness, edge cases, security and performance in AI-generated output.",
+      "Integrated REST and GraphQL APIs with OpenAPI contract validation and connected the platform with third-party and ERP systems; worked across the stack with Node.js and MongoDB.",
+      "Built CI/CD on GitHub Actions, Docker and AWS that cut deployment time from 2 hours to 15 minutes; grew the team from 6 to 12 engineers, with 3 direct reports promoted.",
+    ],
+    technologies: ["Node.js", "MongoDB", "GraphQL", "OpenAPI", "Docker", "AWS", "GitHub Actions"],
+  },
+  {
+    id: 4,
+    role: "Senior Frontend Developer (Technical Lead)",
+    company: "Xoriant",
+    location: "Pune, India · Remote",
+    period: "Jun 2020 - Oct 2022",
+    description: [
+      "Technical lead across three parallel projects for insurance and financial-services clients; mentored 4 engineers through code review in Agile sprints.",
+      "Established a TDD culture and CI quality gates (85%+ coverage, SonarQube), reducing production defects by 40%.",
+    ],
+    technologies: ["Angular", "TypeScript", "RxJS", "TDD", "SonarQube"],
+  },
+  {
+    id: 5,
     role: "Senior Software Engineer",
     company: "Zensar Technologies",
-    location: "Pune, Maharashtra",
-    period: "2016 - 2018",
+    location: "Pune, India · On-site",
+    period: "Mar 2019 - Jun 2020",
     description: [
-      "Built interactive websites for various   clients across different industries.",
-      "Worked on various projects like e-commerce, banking, insurance, etc."
+      "Delivered a customer-facing insurance enrollment portal for 50K+ users with REST API integration and NgRx state management; mentored 2 junior developers.",
     ],
-    technologies: ["JavaScript", "HTML", "CSS", "jQuery", "WordPress"],
+    technologies: ["Angular", "NgRx", "REST APIs"],
+  },
+  {
+    id: 6,
+    role: "UI / JavaScript Developer",
+    company: "Infosys (Infosys BPM)",
+    location: "Pune, India · On-site",
+    period: "Oct 2016 - Mar 2019",
+    description: [
+      "Built modules for UBS wealth-management portals in a regulated financial environment; integrated SSO/OAuth2 and maintained Jenkins CI pipelines.",
+    ],
+    technologies: ["JavaScript", "SSO / OAuth2", "Jenkins"],
+  },
+  {
+    id: 7,
+    role: "Application / Frontend Developer",
+    company: "Inautix Technologies (BNY Mellon)",
+    location: "Pune, India · On-site",
+    period: "Jan 2014 - Aug 2016",
+    description: [
+      "Developed data-intensive frontend modules end-to-end for BNY Mellon's Pershing platform.",
+    ],
+    technologies: ["JavaScript", "Frontend"],
   },
 ]
 
@@ -94,7 +144,7 @@ export default function Experience() {
           </div>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">My Professional Journey</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A timeline of my professional experience and the companies I've had the pleasure to work with.
+            12+ years across banking, wealth-management, insurance and product companies, now focused on agentic AI and RAG systems.
           </p>
         </div>
 
@@ -164,6 +214,10 @@ export default function Experience() {
             )
           })}
         </div>
+
+        <p className="text-center text-sm text-muted-foreground mt-4">
+          Education: B.E. Information Technology, University of Pune (2011 - 2014)
+        </p>
       </div>
     </section>
   )

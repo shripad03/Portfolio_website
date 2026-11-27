@@ -25,7 +25,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/scuba.jpg"
-          alt="Ocean Background"
+          alt=""
           fill
           priority
           quality={75}
@@ -51,7 +51,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="max-w-[700px] text-muted-foreground md:text-xl lg:text-2xl font-light leading-relaxed"
           >
-            Senior Software & AI Engineer. I architect scalable systems and build high-performance MVPs that drive business growth.
+            Senior Gen AI Engineer. I build agentic AI and RAG systems with LangGraph, Python and FastAPI, backed by 12+ years of enterprise engineering.
           </motion.p>
 
           <motion.div
@@ -68,6 +68,16 @@ export default function Hero() {
               }}
             >
               View Projects
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              className="rounded-full px-8 py-6 text-lg transition-all hover:scale-105"
+              onClick={() => {
+                document.getElementById('ai-agent')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              AI Agent Case Study
             </Button>
             <Button
               size="lg"
